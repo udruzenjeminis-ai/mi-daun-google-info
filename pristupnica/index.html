@@ -1,0 +1,227 @@
+<!doctype html><html lang="sr-Latn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; script-src &apos;unsafe-inline&apos;; style-src &apos;unsafe-inline&apos;; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; form-action &apos;none&apos;; base-uri &apos;none&apos;; object-src &apos;none&apos;; frame-src &apos;none&apos;"><title>Pristupnica MI i DAUN Niš</title><meta name="description" content="Elektronski unos pristupnice za udruženja MI Niš i DAUN Niš."><style>*{box-sizing:border-box}body{font:16px Arial;background:#f1f7f3;color:#205b39;margin:0;padding:20px}main{max-width:800px;margin:auto}header{text-align:center}.meni{display:grid;grid-template-columns:1fr 1fr;gap:12px}button,input,select{font:inherit;padding:12px;border:1px solid #9abca4;border-radius:9px;background:white;color:#205b39}button{cursor:pointer;font-weight:bold}button:disabled{opacity:.45}.meni button{min-height:80px}label{display:block;margin:12px 0}label input:not([type=checkbox]),label select{width:100%;display:block;margin-top:5px}section{background:white;padding:20px;border-radius:14px;margin-top:18px}canvas{border:1px solid #999;background:white;max-width:100%;touch-action:none}fieldset{border:0;padding:0;margin:0;min-width:0}#spisak button{display:block;width:100%;margin:8px 0;text-align:left}#detalji p{overflow-wrap:anywhere}#detalji img{display:block;max-width:100%;height:auto;margin:8px 0}[hidden]{display:none!important}#pretraga{width:100%;margin:8px 0}#akcije button{margin:5px 5px 5px 0}#stampanje{display:none}@media print{@page{size:A4 portrait;margin:15mm}body{background:white;color:black;padding:0}main{max-width:none}body.stampaj main>*{display:none!important}body.stampaj #stampanje{display:block!important;font:12pt Arial;color:black}#stampanje .strana{break-after:page;page-break-after:always;min-height:250mm}#stampanje .strana:last-child{break-after:auto;page-break-after:auto}#stampanje h1{font-size:18pt}#stampanje p{margin:2.5mm 0}#stampanje .fotop{width:35mm;height:45mm;object-fit:cover}#stampanje .potpisp{width:100mm;max-height:35mm;object-fit:contain;object-position:left}#stampanje .probno{font-weight:bold;border:1px solid black;padding:3mm}}textarea{width:100%;font:inherit;padding:10px;border:1px solid #9abca4;border-radius:8px}.blok{padding:14px;border:1px solid #d3e1d6;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}.blok button{margin:5px 5px 5px 0}#poruka{white-space:pre-wrap;position:sticky;bottom:0;background:#f1f7f3;padding:8px}#poruka:empty{display:none} @media(max-width:420px){body{padding:12px}section{padding:12px}button,input,select{padding:10px}.meni{gap:8px}}#potpisPanel.prosiren{position:fixed;inset:0;z-index:9999;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem}#potpisPanel.prosiren canvas{width:100%;height:min(60dvh,60vw)!important;touch-action:none} button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #145ead;outline-offset:2px}#portalIzbor button{display:block;width:100%;text-align:center;min-height:62px;margin:12px 0;font-size:18px}#portalIzbor button:first-of-type{background:#195aa0;color:white;border-color:#195aa0}#portalIzbor button:last-of-type{background:#ad2937;color:white;border-color:#ad2937}#portalIzbor{max-width:520px;margin:20px auto}#portalIzbor p{line-height:1.5}#portalIzbor [role=status]{min-height:1.4em}#portalPromeni{margin:0 0 10px;font-size:14px}#portalIzbor h2{margin-top:0}body{overflow-x:hidden}input,select,button{max-width:100%}@media(max-width:480px){body{padding:12px}section{padding:14px}h1{font-size:25px}}[hidden]{display:none!important}</style></head>
+<body><main><h1 id="portalNaslov">Elektronska pristupnica</h1><section id="portalIzbor"><h2>Izaberite udruženje</h2><p>Popunjavanje je moguće bez Google naloga. Podatke proveravate i lično potpisujete konačnu pristupnicu u udruženju.</p><button type="button" id="portalMI">MI Niš</button><button type="button" id="portalDAUN">DAUN Niš</button><p id="portalStatus" role="status"></p></section><input id="org" type="hidden" value=""><section id="obrazac" hidden><button type="button" id="portalPromeni">← Izaberi drugo udruženje</button><h2 id="naslovObrasca">Pristupnica</h2><p id="napomenaIzmene"></p><form id="forma"><fieldset id="polja"><aside role="note" style="display:block;margin:0 0 18px;padding:14px;background:#fff4cc;color:#182d41;border-left:5px solid #a54700;line-height:1.5"><strong style="display:block;margin-bottom:6px">VAŽNO: PRISTUPNICA SE POTPISUJE LIČNO U UDRUŽENJU</strong>Podatke možete unapred popuniti. Član ili njegov zakonski zastupnik treba da dođe u udruženje, proveri podatke i potpiše konačnu papirnu pristupnicu. Elektronski potpis se ne koristi. Ako vam je potrebna pomoć pri popunjavanju, obratite se udruženju.</aside>
+<p>Osoba sa invaliditetom i roditelj ili drugi član porodice popunjavaju zasebne pristupnice. Za svaku osobu unesite njene podatke i saglasnosti.</p>
+<label>ZA KOGA POPUNJAVATE OVU PRISTUPNICU?<select id="zaKoga" required><option value="">Izaberi</option><option value="sebe">Za sebe</option><option value="dete">Za svoje dete</option><option value="drugu">Za drugu osobu</option></select></label>
+<input id="website" hidden autocomplete="off"><h3>1. Osnovni podaci</h3><input type="hidden" id="broj18"><label>JMBG<input required id="jmbg18" autocomplete="off" inputmode="numeric" maxlength="13" pattern="[0-9]{13}"></label><input id="raz18" type="hidden">
+<label>Ime<input id="ime" required maxlength="80"></label><label>Prezime<input id="prezime" required maxlength="80"></label><label>Datum rođenja (iz JMBG-a)<input id="datumRodjenja" type="date" readonly></label><label>Mesto rođenja<input id="mestoRodjenja" maxlength="120"></label><label>Adresa<input id="adresa" maxlength="200"></label><label>Grad / mesto stanovanja<input id="grad"></label><label>Fiksni telefon<input id="fiksniTelefon" type="tel"></label><label>Mobilni telefon<input id="telefon" type="tel" maxlength="40"></label><label>E-mail<input id="email" type="email" maxlength="150"></label>
+<label>Svojstvo / uloga<select id="uloga"><option>Član</option><option>Roditelj</option><option>Staratelj</option><option>Hranitelj</option><option>Brat / sestra</option><option>Baka / deka</option><option>Ćerka / sin</option><option>Volonter</option><option>Saradnik</option><option>Osoba sa invaliditetom</option><option>Roditelj-negovatelj</option><option>Predsednik</option><option>Sekretar</option><option>Zaposleni</option><option>Personalni asistent</option><option>Negovatelj</option><option>Supružnik</option><option>Ostalo</option></select></label><label>Funkcija u udruženju<select id="funkcija1961"><option value="">Nije navedena</option><option>Predsednik</option><option>Sekretar</option><option>Zaposleni</option><option>Volonter</option><option>Ostalo</option></select></label><label>Članstvo u drugom udruženju – navesti kojem<input id="drugoUdruzenje" maxlength="200"></label><label>Poštanski broj<input id="postanskiBroj" maxlength="12"></label><label>Gradska opština<input id="opstina" maxlength="80"></label><label>Pol (iz JMBG-a)<input id="pol" maxlength="25" readonly></label><label>Način obaveštavanja<select id="obavestavanje"><option value="">Nije odabrano</option><option>Viber</option><option>E-mail</option><option>SMS</option><option>Telefon</option><option>Papir</option><option>Lično</option></select></label><h3>Roditelj / zakonski zastupnik (ako je primenljivo)</h3><label>Ime i prezime zastupnika<input id="zastupnik" maxlength="120"></label><label>Srodstvo / svojstvo<input id="srodstvo" maxlength="80"></label><label>Telefon zastupnika<input id="telefonZastupnika" maxlength="40"></label>
+<h3>Osoba za kontakt</h3><label>Ime i prezime<input id="kontaktIme"></label><label>Odnos prema članu<input id="kontaktOdnos"></label><label>Telefon<input id="kontaktTelefon" type="tel"></label><h3>2. Fotografija (opciono) 35 × 45 mm</h3><input id="foto" type="file" accept="image/*"><div id="fotoKadar" hidden><p>Pomeri sliku mišem, prstom ili strelicama kada je fotografija izabrana.</p><canvas id="fotoCanvas" width="413" height="531" tabindex="0" aria-label="Kadar fotografije" style="width:min(100%,206px);height:auto;touch-action:none;cursor:grab"></canvas><label>Zum fotografije <input id="fotoZum" type="range" min="1" max="4" step="0.05" value="1"></label><button type="button" onclick="centrirajFotografiju();foto=''">Vrati početni kadar</button></div><button type="button" onclick="obrisiFoto()">Ukloni fotografiju</button>
+<h3>3. Obaveštenje i saglasnosti – originalni obrazac</h3><details><summary>Pročitaj tekst obaveštenja i saglasnosti</summary><div id="tekstSag" style="white-space:pre-wrap;font-size:14px"></div></details><label><input id="procitao" type="checkbox" required> Pročitao/la sam tekst originalnog obrasca .</label><p id="predlog1967">DA je predlog za novi nacrt. Za svaku stavku možete izabrati Da ili Ne. Ako ostavite predlog, odluka ostaje nepotvrđena.</p><label>Obrada zdravstvenih podataka za internu evidenciju<select data-odluka="zdravlje"><option value="">DA · predlog, nepotvrđeno</option><option value="da">Da</option><option value="ne">Ne</option></select></label><label>Fotografisanje i snimanje aktivnosti<select data-odluka="aktivnosti"><option value="">DA · predlog, nepotvrđeno</option><option value="da">Da</option><option value="ne">Ne</option></select></label><label>Dostavljanje fotografija Gradu, Savezu i finansijerima<select data-odluka="finansijeri"><option value="">DA · predlog, nepotvrđeno</option><option value="da">Da</option><option value="ne">Ne</option></select></label><label>Objavljivanje na sajtu i društvenim mrežama<select data-odluka="internet"><option value="">DA · predlog, nepotvrđeno</option><option value="da">Da</option><option value="ne">Ne</option></select></label><label>Dostavljanje fotografija i snimaka medijima<select data-odluka="mediji"><option value="">DA · predlog, nepotvrđeno</option><option value="da">Da</option><option value="ne">Ne</option></select></label><label>Fotografija na članskoj kartici<select data-odluka="kartica"><option value="">DA · predlog, nepotvrđeno</option><option value="da">Da</option><option value="ne">Ne</option></select></label><label>Štampanje odobrenog kontakta za hitne slučajeve<select data-odluka="hitniKontakt"><option value="">DA · predlog, nepotvrđeno</option><option value="da">Da</option><option value="ne">Ne</option></select></label><label>KAKO MOŽEMO DA POMOGNEMO ČLANU? (NE UPISUJTE MEDICINSKE NALAZE)<textarea id="pomoc1958" maxlength="360" rows="6"></textarea></label>
+<label>Ime i prezime podnosioca za dete ili drugu osobu<input id="podnosilac" maxlength="120"></label>
+
+
+<label><input id="probna" type="checkbox" required> Potvrđujem da sam proverio/la unete podatke.</label><button id="snimi" type="submit">Pošalji na proveru</button> </fieldset></form></section>
+<p id="poruka" role="status"></p></main><script>
+const el=id=>document.getElementById(id);const fc=el("fotoCanvas");let foto="",obrada=false,zahtev="",fotoVer=0,ucitavaFoto=false,izmena=null,aktuelni=null,redovi=[],orgSpiska="";
+function poruka(t){el("poruka").textContent=t}
+let izvorFotografije=null,pomeranjeFotografije=null;
+function geometrijaFotografije(sirina,visina,imgW,imgH,zum,x,y){
+  const skala=Math.max(sirina/imgW,visina/imgH)*zum;
+  const w=imgW*skala,h=imgH*skala;
+  const granica=(a,b)=>Math.max(0,(a-b)/2);
+  const maxX=granica(w,sirina),maxY=granica(h,visina);
+  return {w,h,x:Math.max(-maxX,Math.min(maxX,x)),y:Math.max(-maxY,Math.min(maxY,y))};
+}
+function iscrtajFotografiju(){
+  const stanje=izvorFotografije;
+  if(!stanje)return;
+  const slika=stanje.slika;
+  const kadar=geometrijaFotografije(fc.width,fc.height,slika.naturalWidth,slika.naturalHeight,+el("fotoZum").value,stanje.x,stanje.y);
+  stanje.x=kadar.x;stanje.y=kadar.y;
+  const c=fc.getContext("2d");
+  c.fillStyle="#fff";
+  c.fillRect(0,0,fc.width,fc.height);
+  c.drawImage(slika,(fc.width-kadar.w)/2+kadar.x,(fc.height-kadar.h)/2+kadar.y,kadar.w,kadar.h);
+}
+function centrirajFotografiju(){
+  if(!izvorFotografije)return;
+  izvorFotografije.x=0;izvorFotografije.y=0;
+  el("fotoZum").value=1;
+  iscrtajFotografiju();
+}
+function obrisiFoto(){
+  fotoVer++;foto="";ucitavaFoto=false;
+  izvorFotografije=null;pomeranjeFotografije=null;
+  el("fotoKadar").hidden=true;
+  fc.getContext("2d").clearRect(0,0,fc.width,fc.height);
+  el("foto").value="";el("snimi").disabled=false;
+}
+function ucitajFotografiju(src,noviFajl){
+  const ver=++fotoVer,img=new Image();
+  ucitavaFoto=true;el("snimi").disabled=true;
+  img.onload=()=>{
+    if(noviFajl)URL.revokeObjectURL(src);
+    if(ver!==fotoVer)return;
+    izvorFotografije={slika:img,x:0,y:0};
+    if(noviFajl)foto="";
+    el("fotoKadar").hidden=false;
+    centrirajFotografiju();
+    if(el("poruka").textContent.startsWith("Fotografija nije učitana."))poruka("");
+    ucitavaFoto=false;el("snimi").disabled=false;
+  };
+  img.onerror=()=>{
+    if(noviFajl)URL.revokeObjectURL(src);
+    if(ver!==fotoVer)return;
+    obrisiFoto();
+    poruka("Fotografija nije učitana. Izaberi drugu sliku ili nastavi bez fotografije.");
+  };
+  img.src=src;
+}
+function pomeriFotografiju(dx,dy){
+  if(!izvorFotografije||ucitavaFoto||obrada)return;
+  izvorFotografije.x+=dx;izvorFotografije.y+=dy;
+  iscrtajFotografiju();
+  foto="";
+}
+el("foto").onchange=function(){
+  if(this.files[0])ucitajFotografiju(URL.createObjectURL(this.files[0]),true);
+};
+el("fotoZum").oninput=()=>{if(!ucitavaFoto){iscrtajFotografiju();foto=""}};
+fc.onpointerdown=e=>{
+  if(!izvorFotografije||ucitavaFoto||obrada||!e.isPrimary||e.button!==0)return;
+  fc.setPointerCapture(e.pointerId);
+  pomeranjeFotografije={id:e.pointerId,x:e.clientX,y:e.clientY};
+};
+fc.onpointermove=e=>{
+  const p=pomeranjeFotografije;
+  if(!p||p.id!==e.pointerId)return;
+  const r=fc.getBoundingClientRect();
+  pomeriFotografiju((e.clientX-p.x)*fc.width/r.width,(e.clientY-p.y)*fc.height/r.height);
+  p.x=e.clientX;p.y=e.clientY;
+};
+fc.onlostpointercapture=()=>{pomeranjeFotografije=null};
+fc.onkeydown=e=>{
+  const smer={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];
+  if(smer&&izvorFotografije){e.preventDefault();pomeriFotografiju(...smer)}
+};
+function zauzeto(v){obrada=v;el("polja").disabled=v;el("org").disabled=v;document.querySelectorAll("#meni button").forEach((b,i)=>b.disabled=v)}
+function greska(e){zauzeto(false);poruka(e.message||String(e))}
+const val=id=>el(id).value, din=n=>(Number(n||0)/100).toLocaleString('sr-Latn-RS',{minimumFractionDigits:2,maximumFractionDigits:2})+' RSD', req=()=>Date.now()+'-'+Math.random().toString(36).slice(2);
+const DODATNA=["funkcija1961","postanskiBroj", "opstina", "pol", "obavestavanje", "zastupnik", "srodstvo", "telefonZastupnika", "podrska", "mestoPotpisa", "datumPotpisa", "podnosilac", "sagZdravlje", "sagMediji", "sagKontakt"], TEKST_SAG={"MI": "OBAVEŠTENJE I SAGLASNOSTI\nRukovalac: Udruženje MI Niš, Jovana Ristića bb, 18000 Niš. Kontakt: udruzenjeminis@gmail.com.\n1. OBAVEŠTENJE O OBRADI PODATAKA\nSvrha i pravni osnov. Osnovni podaci obrađuju se radi prijema u članstvo i vođenja evidencije članova (čl. 19. Zakona o\nudruženjima). Koriste se za komunikaciju o članstvu i aktivnostima u neophodnoj meri. Zdravstveni podaci prikupljaju se\ndobrovoljno, uz izričit pristanak, radi planiranja i prilagođavanja podrške.\nPoverljivost i primaoci. Pristup imaju ovlašćena lica kojima su podaci neophodni za rad. Podaci se dostavljaju nadležnim\norganima kada je to zakonska obaveza, a drugim licima samo uz odgovarajući pravni osnov. Za statistiku i izveštavanje\nkoriste se zbirni ili anonimizovani podaci kad god je to dovoljno.\nČuvanje i zaštita. Podaci se čuvaju dok su potrebni za navedene svrhe, a nakon prestanka članstva samo dok postoji\nzakonska obaveza ili drugi važeći pravni osnov. Primenjuju se odgovarajuće mere zaštite od neovlašćenog pristupa,\ngubitka i zloupotrebe.\nPrava člana. Možete zahtevati pristup, ispravku, brisanje, ograničenje obrade i, kada je primenljivo, prenosivost\npodataka i uložiti prigovor. Pristanak možete povući u svakom trenutku, bez uticaja na zakonitost prethodne obrade.\nZahtev podnosite Udruženju. Imate pravo na pritužbu Povereniku za informacije od javnog značaja i zaštitu podataka o\nličnosti.\nObaveznost. Osnovni podaci potrebni su za obradu zahteva. Zdravstveni podaci i pristanak na fotografisanje nisu uslov\nčlanstva. Fotografija za karton člana je dobrovoljna i koristi se za identifikaciju.\n2. IZRIČIT PRISTANAK ZA ZDRAVSTVENE PODATKE\nDobrovoljno pristajem da Udruženje obrađuje navedene podatke o dijagnozi, invaliditetu i potrebama za podrškom\nisključivo radi planiranja i pružanja odgovarajuće podrške.\nPristanak:\nDa\nNe\n3. SAGLASNOST ZA FOTOGRAFISANJE I SNIMANJE\nSaglasan/na sam da Udruženje fotografiše i snima člana na aktivnostima i objavljuje sadržaj radi predstavljanja svog\nrada na internetu, društvenim mrežama, u medijima i štampanim materijalima. Sadržaji mogu biti javno dostupni.\nSaglasnost važi do prestanka članstva ili povlačenja.\nSaglasnost:\nDa\nNe\nDozvola za štampanje kontakta za hitne slučajeve:\nDa\nNe\nDobrovoljno podnosim zahtev za prijem u članstvo, prihvatam Statut, ciljeve i zadatke Udruženja i potvrđujem da sam\npročitao/la obaveštenje i da su označeni izbori izraz moje slobodne volje. Za maloletne članove potpisivanje se sprovodi\nuz odgovarajuće učešće zakonskog zastupnika.\nIme i prezime člana / podnosioca\nIme i svojstvo zakonskog zastupnika (ako je primenljivo)\nMesto i datum\nPotpis člana / ovlašćenog zakonskog zastupnika", "DAUN": "OBAVEŠTENJE I SAGLASNOSTI\nRukovalac: Udruženje DAUN Niš, Jovana Ristića bb, 18000 Niš. Kontakt: daun.mi.nis@gmail.com.\n1. OBAVEŠTENJE O OBRADI PODATAKA\nSvrha i pravni osnov. Osnovni podaci obrađuju se radi prijema u članstvo i vođenja evidencije članova (čl. 19. Zakona o\nudruženjima). Koriste se za komunikaciju o članstvu i aktivnostima u neophodnoj meri. Zdravstveni podaci prikupljaju se\ndobrovoljno, uz izričit pristanak, radi planiranja i prilagođavanja podrške.\nPoverljivost i primaoci. Pristup imaju ovlašćena lica kojima su podaci neophodni za rad. Podaci se dostavljaju nadležnim\norganima kada je to zakonska obaveza, a drugim licima samo uz odgovarajući pravni osnov. Za statistiku i izveštavanje\nkoriste se zbirni ili anonimizovani podaci kad god je to dovoljno.\nČuvanje i zaštita. Podaci se čuvaju dok su potrebni za navedene svrhe, a nakon prestanka članstva samo dok postoji\nzakonska obaveza ili drugi važeći pravni osnov. Primenjuju se odgovarajuće mere zaštite od neovlašćenog pristupa,\ngubitka i zloupotrebe.\nPrava člana. Možete zahtevati pristup, ispravku, brisanje, ograničenje obrade i, kada je primenljivo, prenosivost\npodataka i uložiti prigovor. Pristanak možete povući u svakom trenutku, bez uticaja na zakonitost prethodne obrade.\nZahtev podnosite Udruženju. Imate pravo na pritužbu Povereniku za informacije od javnog značaja i zaštitu podataka o\nličnosti.\nObaveznost. Osnovni podaci potrebni su za obradu zahteva. Zdravstveni podaci i pristanak na fotografisanje nisu uslov\nčlanstva. Fotografija za karton člana je dobrovoljna i koristi se za identifikaciju.\n2. IZRIČIT PRISTANAK ZA ZDRAVSTVENE PODATKE\nDobrovoljno pristajem da Udruženje obrađuje navedene podatke o dijagnozi, invaliditetu i potrebama za podrškom\nisključivo radi planiranja i pružanja odgovarajuće podrške.\nPristanak:\nDa\nNe\n3. SAGLASNOST ZA FOTOGRAFISANJE I SNIMANJE\nSaglasan/na sam da Udruženje fotografiše i snima člana na aktivnostima i objavljuje sadržaj radi predstavljanja svog\nrada na internetu, društvenim mrežama, u medijima i štampanim materijalima. Sadržaji mogu biti javno dostupni.\nSaglasnost važi do prestanka članstva ili povlačenja.\nSaglasnost:\nDa\nNe\nDozvola za štampanje kontakta za hitne slučajeve:\nDa\nNe\nDobrovoljno podnosim zahtev za prijem u članstvo, prihvatam Statut, ciljeve i zadatke Udruženja i potvrđujem da sam\npročitao/la obaveštenje i da su označeni izbori izraz moje slobodne volje. Za maloletne članove potpisivanje se sprovodi\nuz odgovarajuće učešće zakonskog zastupnika.\nIme i prezime člana / podnosioca\nIme i svojstvo zakonskog zastupnika (ako je primenljivo)\nMesto i datum\nPotpis člana / ovlašćenog zakonskog zastupnika"};
+function pripremiSag(){el('tekstSag').textContent=TEKST_SAG[val('org')]}
+function podaciIzJmbg1940_(jmbg,danas){
+ if(typeof jmbg!=="string"||!/^\d{13}$/.test(jmbg)||!/^\d{4}-\d{2}-\d{2}$/.test(danas))return null;
+ const n=[...jmbg].map(Number);
+ if((11-n.slice(0,6).reduce((sum,d,i)=>sum+(7-i)*(d+n[i+6]),0)%11)%11!==n[12])return null;
+ const godina=Number(danas.slice(0,4));
+ let rodjen=Math.floor(godina/1000)*1000+Number(jmbg.slice(4,7));
+ if(rodjen>godina)rodjen-=1000;
+ if(godina-rodjen>125)return null;
+ const datum=rodjen+"-"+jmbg.slice(2,4)+"-"+jmbg.slice(0,2);
+ const d=new Date(datum+"T00:00:00Z");
+ if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==datum||datum>danas)return null;
+ return {datumRodjenja:datum,pol:Number(jmbg.slice(9,12))<500?"Muški":"Ženski"};
+}
+function osveziJmbg1940(){
+ const j=el("jmbg18"),v=j.value;
+ const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Belgrade",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+ const get=k=>parts.find(p=>p.type===k).value;
+ const d=podaciIzJmbg1940_(v,get("year")+"-"+get("month")+"-"+get("day"));
+ j.title=(v&&!d?"Proveri JMBG: 13 cifara, kontrolna cifra i datum.":"");
+ el("datumRodjenja").value=d?.datumRodjenja||"";
+ el("pol").value=d?.pol||"";
+}
+el("jmbg18").addEventListener("input",osveziJmbg1940);
+const ponovi58=true;
+const PORTAL_API="https://script.google.com/macros/s/AKfycbxt3EbcfyH30V10uVMSxwz-_rxJ751pqNSaNP1mIZQ38kgV_ItdCGFEgWj_XIM682lVmQ/exec";
+async function portalPoziv371(radnja,org,prijava){
+ const payload=prijava?{radnja,org,prijava}:{radnja,org};
+ const response=await fetch(PORTAL_API,{method:"POST",mode:"cors",credentials:"omit",redirect:"follow",referrerPolicy:"no-referrer",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(payload)});
+ if(!response.ok)throw Error("Veza sa udruženjem trenutno nije dostupna. Pokušajte ponovo.");
+ const r=await response.json();
+ if(r?.protokol!=="mi-daun-pristupnica-1"||r.ok!==true||r.org!==org||r.kod!==(prijava?"primljeno":"spremno")||(prijava&&r.nonce!==prijava.nonce))throw Error(prijava?"Prijem nije potvrđen. Proverite podatke ili pokušajte ponovo bez zatvaranja obrasca.":"Veza nije dostupna. Pokušajte ponovo ili se obratite udruženju.");
+ return r;
+}
+function upozoriNesacuvanu341(e){
+ e.preventDefault();
+ e.returnValue=true;
+}
+function izmenjenaPrijava341(){window.addEventListener('beforeunload',upozoriNesacuvanu341)}
+function primljena177(poslato){
+ window.removeEventListener('beforeunload',upozoriNesacuvanu341);
+ const main=document.querySelector('main'),text='Podaci su primljeni. Pristupnica čeka lični potpis.';
+ const kraj=()=>{
+  const info=document.createElement('p');info.textContent=text;info.setAttribute('role','status');info.tabIndex=-1;
+  main.replaceChildren(info);info.focus();window.scrollTo(0,0);
+ };
+ if(!ponovi58){kraj();return}
+ const form=el('forma'),info=el('napomenaIzmene'),box=document.createElement('div');
+ form.style.display='none';info.textContent=text;poruka('');
+ const shared=['adresa','grad','postanskiBroj','opstina','fiksniTelefon','kontaktIme','kontaktOdnos','kontaktTelefon'];
+ let prenos;
+ if(shared.some(k=>poslato[k])){
+  const label=document.createElement('label');
+  prenos=document.createElement('input');prenos.type='checkbox';prenos.id='istaAdresa1967';
+  label.append(prenos,' Za sledeću pristupnicu koristi istu adresu, fiksni telefon i osobu za kontakt.');
+  box.append(label);
+ }
+ function izbor(naslov,klik){
+  const b=document.createElement('button');b.type='button';b.textContent=naslov;b.onclick=klik;box.append(b);
+ }
+ izbor('Popuni pristupnicu za člana porodice',()=>{
+  const preneto=prenos?.checked===true;
+  if(preneto){
+   for(const k of shared)el(k).value=poslato[k];
+   izmenjenaPrijava341();
+  }
+  box.remove();form.style.removeProperty('display');id58=nonce58();
+  info.textContent=preneto?'Nova pristupnica. Proverite prenetu adresu i kontakt. Unesite ostale podatke sledeće osobe.':'Nova pristupnica. Unesite podatke sledeće osobe, uključujući adresu i kontakt.';
+  el('zaKoga').focus();window.scrollTo(0,0);
+ });
+ izbor('Završi',kraj);
+ info.after(box);info.tabIndex=-1;info.focus();window.scrollTo(0,0);
+}
+const nonce58=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
+let id58=nonce58();
+function zaKoga58(){el('podnosilac').required=val('zaKoga')!=='sebe'}
+el('zaKoga').onchange=zaKoga58;
+zaKoga58();
+el('forma').addEventListener('input',izmenjenaPrijava341);
+el('forma').addEventListener('change',izmenjenaPrijava341);
+el('forma').onsubmit=function(e){
+ e.preventDefault();if(obrada||ucitavaFoto)return;
+ osveziJmbg1940();
+ if(!val('datumRodjenja')){poruka('Proveri svih 13 cifara JMBG-a.');el('jmbg18').focus();return}
+ const p={nonce:id58,potvrdjeno:el('probna').checked,procitao:el('procitao').checked,obrazacVerzija:'A4-2026-v10',fotografija:foto||(izvorFotografije?fc.toDataURL('image/jpeg',0.85):''),jmbg:val('jmbg18'),odluke:{}};
+ for(const key of ['website','zaKoga','ime','prezime','mestoRodjenja','datumRodjenja','pol','adresa','grad','telefon','fiksniTelefon','email','uloga','funkcija1961','drugoUdruzenje','postanskiBroj','opstina','obavestavanje','zastupnik','srodstvo','telefonZastupnika','pomoc1958','podnosilac','kontaktIme','kontaktOdnos','kontaktTelefon'])p[key]=val(key);
+ if(p.zaKoga==='sebe')p.podnosilac=p.ime+' '+p.prezime;
+ for(const field of document.querySelectorAll('[data-odluka]'))p.odluke[field.dataset.odluka]=field.value;
+ if(p.fotografija&&p.odluke.kartica!=='da'){poruka('Ukloni fotografiju ili potvrdi njeno korišćenje za karticu.');return}
+ if(navigator.onLine===false){poruka('Nema interneta. Sačekaj vezu i pošalji ponovo bez zatvaranja obrasca.');return}
+ const cilj232=val('org');
+ izmenjenaPrijava341();
+ zauzeto(true);poruka('Slanje…');
+ let gotovo232=false,tajmer232,ponovljeno232=false;
+ function kraj232(f){if(gotovo232)return;gotovo232=true;clearTimeout(tajmer232);f()}
+ function posalji232(pokusaj){
+  tajmer232=setTimeout(()=>{
+   if(gotovo232)return;
+   if(ponovi58&&!pokusaj&&navigator.onLine!==false){
+    poruka('Potvrda kasni. Proveravam prijem istih podataka…');ponovljeno232=true;posalji232(1);return
+   }
+   kraj232(()=>greska(Error(ponovi58?'Prijem još nije potvrđen. Proveri vezu i pošalji ponovo bez menjanja podataka i zatvaranja obrasca.':'Prijem još nije potvrđen. Proveri sa udruženjem da li je prijava primljena.')))
+  },35000);
+  try{
+ portalPoziv371('prijava',cilj232,p).then(()=>kraj232(()=>{
+  el('forma').reset();zaKoga58();obrisiFoto();zauzeto(false);primljena177(p);
+ }),e=>{if(!pokusaj&&ponovljeno232)return;kraj232(()=>greska(e))});
+ }catch(e){kraj232(()=>greska(e))}
+ }
+ posalji232(0);
+};
+async function izaberiPortal371(org){
+ const a=el('portalMI'),b=el('portalDAUN'),status=el('portalStatus');
+ if(a.disabled||b.disabled)return;
+ a.disabled=b.disabled=true;status.textContent='Otvaram pristupnicu…';
+ try{
+  await portalPoziv371('status',org);
+  el('org').value=org;el('portalNaslov').textContent=org+' Niš · pristupnica';
+  pripremiSag();el('portalIzbor').hidden=true;el('obrazac').hidden=false;
+  status.textContent='';el('zaKoga').focus();window.scrollTo(0,0);
+ }catch(e){status.textContent='Veza nije dostupna. Proverite internet i pokušajte ponovo. Podaci nisu poslati.'}
+ finally{a.disabled=b.disabled=false;}
+}
+el('portalMI').onclick=()=>izaberiPortal371('MI');
+el('portalDAUN').onclick=()=>izaberiPortal371('DAUN');
+el('portalPromeni').onclick=()=>{if(!obrada)location.reload()};
+</script></body></html>

@@ -12,6 +12,7 @@
 
 <label><input id="probna" type="checkbox" required> Potvrđujem da sam proverio/la unete podatke.</label><p hidden role="status" id="veza87"></p><button type="button" hidden id="ponovi87">Ponovo proveri vezu</button><button id="snimi" type="submit">Pošalji na proveru</button> </fieldset></form></section>
 <p id="poruka" role="status"></p></main><script>
+let spreman87='';
 const el=id=>document.getElementById(id);const fc=el("fotoCanvas");let foto="",obrada=false,zahtev="",fotoVer=0,ucitavaFoto=false,izmena=null,aktuelni=null,redovi=[],orgSpiska="";
 function poruka(t){el("poruka").textContent=t}
 let izvorFotografije=null,pomeranjeFotografije=null;
@@ -44,7 +45,7 @@ function obrisiFoto(){
   izvorFotografije=null;pomeranjeFotografije=null;
   el("fotoKadar").hidden=true;
   fc.getContext("2d").clearRect(0,0,fc.width,fc.height);
-  el("foto").value="";el("fotoKamera").value="";el("snimi").disabled=false;
+  el("foto").value="";el("fotoKamera").value="";el("snimi").disabled=!spreman87||spreman87!==val("org");
 }
 function ucitajFotografiju(src,noviFajl){
   const ver=++fotoVer,img=new Image();
@@ -57,7 +58,7 @@ function ucitajFotografiju(src,noviFajl){
     el("fotoKadar").hidden=false;
     centrirajFotografiju();
     if(el("poruka").textContent.startsWith("Fotografija nije učitana."))poruka("");
-    ucitavaFoto=false;el("snimi").disabled=false;
+    ucitavaFoto=false;el("snimi").disabled=!spreman87||spreman87!==val("org");
   };
   img.onerror=()=>{
     if(noviFajl)URL.revokeObjectURL(src);
@@ -233,7 +234,7 @@ el('forma').onsubmit=function(e){
  }
  posalji232(0);
 };
-let spreman87='';
+
 async function proveri87(org){
  const info=el('veza87'),retry=el('ponovi87'),send=el('snimi');
  spreman87='';send.disabled=true;retry.hidden=true;info.hidden=true;
@@ -242,7 +243,7 @@ async function proveri87(org){
  try{
   await portalPoziv371('status',org,null,ac.signal);
   if(val('org')!==org)return;
-  spreman87=org;send.disabled=false;info.hidden=true;
+  spreman87=org;send.disabled=ucitavaFoto;info.hidden=true;
  }catch(e){
   info.textContent='Prijem trenutno nije potvrđen. Uneti podaci ostaju na ovoj stranici. Pokušajte ponovo.';info.hidden=false;retry.hidden=false;
  }finally{clearTimeout(timeout);clearTimeout(slow)}

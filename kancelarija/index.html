@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="sr-Latn" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="google" content="notranslate">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+  <title>Digitalna kancelarija MI i DAUN Niš</title>
+  <style>
+    :root{color-scheme:light;--navy:#142d51;--blue:#1455a2;--muted:#4c6277;--line:#dfe7ef;--bg:#f3f6fa}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--navy);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px}
+    main{width:min(100%,460px);background:white;border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 40px #142d5112;padding:28px;overflow-wrap:anywhere}
+    .organizations{display:flex;gap:10px;align-items:center;margin-bottom:22px}
+    .org{display:inline-block;border-radius:9px;padding:6px 12px;font-weight:750;color:white;background:#1655a0}
+    .org.daun{background:#ad203d}
+    h1{font-size:clamp(25px,7vw,33px);line-height:1.15;margin:0 0 12px;letter-spacing:-.025em}
+    p{margin:0 0 22px;color:var(--muted)}
+    .actions{display:grid;gap:10px}
+    .action{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:12px 16px;border-radius:12px;font-weight:700;text-decoration:none;color:var(--blue);background:white;border:1px solid #b8cce3}
+    .primary{background:var(--blue);border-color:var(--blue);color:white}
+    .action:focus-visible{outline:3px solid #ffc431;outline-offset:3px}
+    #androidActions[hidden],#regular[hidden]{display:none}
+    footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+    footer a{color:var(--blue)}
+    @media(max-width:360px){body{padding:10px}main{padding:20px}}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="organizations" aria-label="Udruženja"><span class="org">MI Niš</span><span class="org daun">DAUN Niš</span></div>
+    <h1>Digitalna kancelarija</h1>
+    <p>Pristup za ovlašćene korisnike.</p>
+    <div id="androidActions" class="actions" hidden>
+      <a id="chrome" class="action primary" rel="noreferrer">Otvori u Chrome-u</a>
+      <a id="samsung" class="action" rel="noreferrer">Otvori u Samsung Internetu</a>
+      <a id="web" class="action" rel="noreferrer">Otvori u trenutnom pregledaču</a>
+    </div>
+    <div id="regular" class="actions">
+      <a id="open" class="action primary" href="https://script.google.com/macros/s/AKfycbxJb8fXTSeEo2pf1X-ZhJxs4QpoGf1iKiP6PrSV3aoDmGry_CaElFNQMfittrDJhybo/exec?pli=1" rel="noreferrer">Otvori aplikaciju</a>
+    </div>
+    <footer>Prijava i dozvole proveravaju se u postojećoj aplikaciji. <a href="../privatnost.html">Politika privatnosti</a></footer>
+  </main>
+  <script>
+    const app = document.getElementById('open').href;
+    const launch = packageName => 'intent://' + app.substring('https://'.length) + '#Intent;scheme=https;action=android.intent.action.VIEW;package=' + packageName + ';S.browser_fallback_url=' + encodeURIComponent(app) + ';end';
+    document.getElementById('chrome').href = launch('com.android.chrome');
+    document.getElementById('samsung').href = launch('com.sec.android.app.sbrowser');
+    document.getElementById('web').href = app;
+    if (/Android/i.test(navigator.userAgent) || navigator.userAgentData?.platform === 'Android') {
+      document.getElementById('androidActions').hidden = false;
+      document.getElementById('regular').hidden = true;
+    }
+  </script>
+</body>
+</html>

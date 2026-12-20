@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="sr-Latn" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="google" content="notranslate">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; worker-src blob:; frame-src 'self' blob:; font-src 'self' data:; base-uri 'self'; object-src 'none'; form-action 'none'">
+  <title>Probna digitalna kancelarija MI i DAUN Niš</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f3f6fa;color:#142d51}#login{max-width:440px;margin:12vh auto;padding:28px;background:white;border:1px solid #dce5f1;border-radius:18px;width:calc(100% - 28px)}h1{font-size:28px;line-height:1.2;margin:0 0 12px}.org{font-weight:750;color:#194e9a}p{color:#496279}button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:15px 20px;background:#1455a2;color:white;min-height:50px;cursor:pointer}button:disabled{opacity:.6;cursor:wait}#signIn{width:100%}#status{min-height:2em}#workspace{border:0;width:100%;height:calc(100dvh - 39px);display:block}#workspace[hidden],#login[hidden],#logout[hidden]{display:none}#logout{position:fixed;bottom:8px;right:8px;z-index:100;padding:8px 12px;min-height:36px;background:#fff;color:#17355a;border:1px solid #cbd9e6;box-shadow:0 2px 6px #0001}
+  </style>
+  <script src="portal.js" defer></script>
+</head>
+<body><div style="background:#805500;color:white;padding:7px;text-align:center;font-weight:bold">ISKLJUČIVO IZMIŠLJENI PODACI · PROBA</div>
+  <main id="login">
+    <div class="org">MI Niš · DAUN Niš</div>
+    <h1>Digitalna kancelarija</h1>
+    <p>Privremeni test mobilnog prikaza. Svi zapisi su izmišljeni.</p>
+    <button id="signIn" type="button">Otvori probnu kancelariju</button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <iframe id="workspace" title="Digitalna kancelarija" sandbox="allow-scripts allow-same-origin allow-downloads allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation" hidden></iframe>
+  <button id="logout" type="button" hidden>Odjavi se</button>
+</body>
+</html>
